@@ -2,7 +2,9 @@ import pygame
 import math
 
 BOID_RADIUS = 2
-BOID_COLOR = "#404040"
+
+BOID_COLOR_0 = "#404040"
+BOID_COLOR_1 = "#FFFFFF"
 
 DETECTION_RADIUS = 60
 BOID_FOV = math.radians(180)
@@ -147,7 +149,7 @@ class Boid():
         self.position[0] %= self.screen_size[0]
         self.position[1] %= self.screen_size[1]
 
-    def draw(self, screen):
+    def draw(self, screen, color_palette):
         angle = math.atan2(self.velocity[1], self.velocity[0])
         points = [
             (2, 0),     # nose
@@ -165,4 +167,6 @@ class Boid():
             y = self.position[1] + px * sin_a + py * cos_a
             transformed.append((int(x), int(y)))
 
-        pygame.draw.polygon(screen, BOID_COLOR, transformed)
+        color = BOID_COLOR_0 if color_palette == 0 else BOID_COLOR_1
+
+        pygame.draw.polygon(screen, color, transformed)

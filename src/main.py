@@ -19,11 +19,15 @@ for b in range(BOID_AMOUNT):
     velocity = [random.uniform(-START_VELOCITY, START_VELOCITY), random.uniform(-START_VELOCITY, START_VELOCITY)]
     boids.append(Boid(position, velocity, screen.get_size()))
 
+color_palette = 0
+
 while running:
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
             running = False
-    screen.fill("#FFFFFF")
+        if event.type == pygame.KEYDOWN and event.key == pygame.K_i:
+            color_palette = 1 if color_palette == 0 else 0
+    screen.fill("#FFFFFF" if color_palette == 0 else "#101010")
 
     grid.clear()
     for boid in boids:
@@ -31,7 +35,7 @@ while running:
         cell = (int(boid.position[0] // CELL_SIZE),
                 int(boid.position[1] // CELL_SIZE))
         grid.setdefault(cell, []).append(boid)
-        boid.draw(screen)
+        boid.draw(screen, color_palette)
 
     pygame.display.flip()
     clock.tick(60)
